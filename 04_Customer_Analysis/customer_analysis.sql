@@ -20,12 +20,9 @@ SELECT
     c.full_name,
     c.city
 FROM customers c
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM cards ca
-    WHERE ca.customer_id = c.customer_id
-);
-
+LEFT JOIN cards ca
+    ON c.customer_id = ca.customer_id
+WHERE ca.card_id IS NULL;
 
 -- 3. Hər müştərinin ümumi əməliyyat sayını hesablayaq
 SELECT
